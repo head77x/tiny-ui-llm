@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Training outputs / checkpoints / weights
+outputs/
+checkpoints/
+runs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Hugging Face caches
+.cache/
+hf_cache/
+.huggingface/
+
+# Secrets / local env
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

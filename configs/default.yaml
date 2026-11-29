@@ -1,0 +1,45 @@
+# Default fine-tuning config. Override any key from the CLI, e.g.
+#   tiny-ui-train --config configs/default.yaml --set model.id=google/gemma-3-270m --set train.lr=1e-4
+
+model:
+  id: HuggingFaceTB/SmolLM2-135M-Instruct   # alternatives: google/gemma-3-270m, Qwen/Qwen3-0.6B
+  revision: null
+  trust_remote_code: false
+  dtype: auto            # auto | float32 | bfloat16 | float16
+  load_in_4bit: false    # QLoRA: requires CUDA + `pip install .[qlora]`
+
+lora:
+  enabled: true          # false = full fine-tune (fine for 135M on a GPU)
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: all-linear
+
+data:
+  train_files: [data/samples/train.jsonl]
+  eval_files: [data/samples/eval.jsonl]
+  system_prompt: null    # null -> built-in UI assistant prompt (tiny_ui_llm.data.DEFAULT_SYSTEM_PROMPT)
+  max_length: 2048
+  train_on_prompt: false # loss only on assistant tokens
+
+train:
+  output_dir: outputs/smollm2-135m-ui-lora
+  epochs: 3
+  max_steps: -1          # >0 overrides epochs (use for smoke runs)
+  batch_size: 4
+  grad_accum: 2
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.05
+  lr_scheduler: cosine
+  logging_steps: 5
+  save_strategy: epoch
+  eval_strategy: "no"
+  seed: 42
+  gradient_checkpointing: false
+  report_to: none
+
+generate:
+  max_new_tokens: 512
+  temperature: 0.0       # 0 = greedy
+  top_p: 1.0

@@ -1,0 +1,26 @@
+# CPU smoke config: a few optimizer steps on the sample data.
+# Uses the default base model unless you override model.id, e.g. with the
+# offline random test model from `python scripts/make_tiny_test_model.py`:
+#   tiny-ui-train --config configs/smoke.yaml --set model.id=outputs/tiny-test-model
+
+model:
+  id: HuggingFaceTB/SmolLM2-135M-Instruct
+  dtype: float32
+
+lora:
+  r: 8
+  alpha: 16
+
+data:
+  max_length: 1024
+
+train:
+  output_dir: outputs/smoke
+  max_steps: 4
+  batch_size: 2
+  grad_accum: 1
+  logging_steps: 1
+  save_strategy: "no"
+
+generate:
+  max_new_tokens: 64

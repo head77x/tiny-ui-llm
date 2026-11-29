@@ -1,0 +1,8 @@
+# Same as `pip install -e ".[train,dev]"`. For QLoRA on CUDA also install bitsandbytes.
+pyyaml>=6.0
+torch>=2.2
+transformers>=4.56
+peft>=0.13
+accelerate>=0.34
+tokenizers>=0.20
+pytest>=8

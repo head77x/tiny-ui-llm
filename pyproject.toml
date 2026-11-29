@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny-ui-llm"
+version = "0.1.0"
+description = "Fine-tuning framework for tiny local LLMs specialized in Figma-like UI tasks"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Everything needed to train / run inference / evaluate with a model.
+train = [
+  "torch>=2.2",
+  "transformers>=4.56",
+  "peft>=0.13",
+  "accelerate>=0.34",
+  "tokenizers>=0.20",
+]
+qlora = ["bitsandbytes>=0.43"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tiny-ui-train = "tiny_ui_llm.train:main"
+tiny-ui-infer = "tiny_ui_llm.infer:main"
+tiny-ui-eval = "tiny_ui_llm.evaluate:main"
+tiny-ui-synth = "tiny_ui_llm.synth:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
